@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Un detalle para ti 💐</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  margin:0;
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:#000;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+.app{
+  width:100%;
+  max-width:430px;
+  height:100vh;
+  margin:0 auto;
+  position:relative;
+  overflow:hidden;
+  background:url("fondo.jpg") center/cover no-repeat;
+}
+
+.app::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    rgba(0,0,0,.25),
+    rgba(255,55,140,.18),
+    rgba(0,0,0,.55)
+  );
+  z-index:0;
+}
+
+.screen{
+  position:absolute;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:24px;
+  text-align:center;
+  z-index:2;
+}
+
+.screen.active{
+  display:flex;
+  animation:aparecer .8s ease;
+}
+
+@keyframes aparecer{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.card{
+  width:92%;
+  background:rgba(255,255,255,.16);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:28px;
+  padding:28px 22px;
+  color:white;
+  box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+.ramo{
+  font-size:90px;
+  margin-bottom:12px;
+  animation:flotar 2.5s ease-in-out infinite;
+}
+
+@keyframes flotar{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+h1,h2,p{
+  margin:10px 0;
+}
+
+h1{
+  font-size:34px;
+  text-shadow:0 0 18px #ff7abd;
+}
+
+h2{
+  font-size:25px;
+}
+
+p{
+  font-size:17px;
+  line-height:1.55;
+}
+
+button{
+  margin-top:20px;
+  border:none;
+  border-radius:35px;
+  padding:14px 30px;
+  background:linear-gradient(135deg,#ff4f91,#ff8abc);
+  color:white;
+  font-size:16px;
+  font-weight:800;
+  box-shadow:0 8px 20px rgba(255,79,145,.55);
+  cursor:pointer;
+}
+
+button:active{
+  transform:scale(.96);
+}
+
+.papel{
+  width:92%;
+  height:68%;
+  background:rgba(255,250,252,.94);
+  border-radius:28px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+  border:2px solid rgba(255,255,255,.7);
+}
+
+.papel::before{
+  content:"";
+  position:absolute;
+  inset:13px;
+  border:2px dashed rgba(255,105,170,.5);
+  border-radius:22px;
+  z-index:1;
+}
+
+.flores-fondo{
+  position:absolute;
+  inset:0;
+  opacity:.25;
+  font-size:35px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-content:center;
+  gap:16px;
+  padding:20px;
+}
+
+.mensaje-oculto{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  padding:30px;
+  z-index:1;
+  color:#7a294b;
+}
+
+.mensaje-oculto .grande{
+  font-size:25px;
+  font-weight:800;
+  margin-bottom:16px;
+}
+
+.mensaje-oculto .texto{
+  font-size:18px;
+  line-height:1.6;
+}
+
+canvas{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  touch-action:none;
+}
+
+.final-card{
+  width:92%;
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(13px);
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:30px;
+  padding:28px 22px;
+  color:white;
+  box-shadow:0 15px 35px rgba(0,0,0,.4);
+}
+
+.final-card .emoji{
+  font-size:80px;
+  animation:latir 1.4s infinite;
+}
+
+@keyframes latir{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+}
+
+.firma{
+  margin-top:16px;
+  font-size:15px;
+  font-style:italic;
+  color:#ffe0ef;
+}
+
+.hearts{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:10;
+}
+
+.heart{
+  position:absolute;
+  bottom:-30px;
+  animation:subir 4s linear forwards;
+}
+
+@keyframes subir{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-110vh);opacity:0}
+}
+
+.mini{
+  font-size:13px;
+  color:#ffe3f0;
+  margin-top:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+  <div class="hearts" id="hearts"></div>
+
+  <section class="screen active" id="pantalla1">
+    <div class="card">
+      <div class="ramo">💐</div>
+      <h1>Para mi niña ❤️</h1>
+      <p>
+        Te preparé un pequeño detalle,
+        pero tienes que descubrirlo tú.
+      </p>
+      <button onclick="empezar()">Empezar</button>
+      <div class="mini">Sube el volumen bajito 🎵</div>
+    </div>
+  </section>
+
+  <section class="screen" id="pantalla2">
+    <h2 style="color:white;text-shadow:0 0 12px #ff8ac8;">
+      Pasa tu dedo por todo el papel
+    </h2>
+
+    <div class="papel">
+      <div class="flores-fondo">
+        🌸 🌷 🌹 🌺 💐 🌼 🌸 🌷 🌹 🌺 💐 🌼
+        🌸 🌷 🌹 🌺 💐 🌼 🌸 🌷 🌹 🌺 💐 🌼
+      </div>
+
+      <div class="mensaje-oculto">
+        <div class="grande">Para ti, mi niña 💐</div>
+        <div class="texto">
+          Eres como una flor bonita,<br>
+          de esas que alegran el día<br>
+          sin hacer mucho ruido. ❤️
+        </div>
+      </div>
+
+      <canvas id="scratch"></canvas>
+    </div>
+  </section>
+
+  <section class="screen" id="pantalla3">
+    <div class="final-card">
+      <div class="emoji">🌹</div>
+      <h2>Este detalle es para ti</h2>
+     <p>
+  Mi bonita, dicen que las flores más hermosas tardan en florecer,
+  y yo siento que tuve la suerte de encontrar una de ellas en ti. 🌷
+</p>
+
+<p>
+  Aunque la distancia nos impida compartir muchas cosas,
+  no impide que pueda admirarte, apreciarte y sonreír cada vez que hablo contigo.
+</p>
+
+<p>
+  Gracias por existir, por ser tan especial y por hacer mis días un poquito mejores. ❤️
+</p>
+      <div class="firma">Con mucho cariño para ti 💗</div>
+      <button onclick="masCorazones()">Presióname</button>
+    </div>
+  </section>
+</div>
+
+<script>
+let audioCtx;
+let musicaActiva = false;
+
+function mostrar(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function empezar(){
+  iniciarMusica();
+  mostrar("pantalla2");
+  setTimeout(iniciarScratch,300);
+  masCorazones();
+}
+
+function iniciarMusica(){
+  if(musicaActiva) return;
+  musicaActiva = true;
+
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  const notas = [392,440,493.88,440,392,329.63,349.23,392,440,392,349.23,329.63];
+
+  function tocarNota(freq,start,dur){
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(0.0001,start);
+    gain.gain.exponentialRampToValueAtTime(0.08,start+0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001,start+dur);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(start);
+    osc.stop(start+dur+0.05);
+  }
+
+  function loopMelodia(){
+    let t = audioCtx.currentTime + 0.1;
+
+    notas.forEach((n,i)=>{
+      tocarNota(n,t+i*0.45,0.38);
+    });
+
+    setTimeout(loopMelodia,notas.length*450);
+  }
+
+  loopMelodia();
+}
+
+function iniciarScratch(){
+  const canvas = document.getElementById("scratch");
+  const papel = canvas.parentElement;
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = papel.clientWidth;
+  canvas.height = papel.clientHeight;
+
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = "#fff1f8";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle = "#8c365a";
+  ctx.font = "17px Segoe UI";
+  ctx.textAlign = "center";
+  ctx.fillText("Desliza tu dedo aquí",canvas.width/2,canvas.height/2-8);
+  ctx.fillText("para descubrirlo",canvas.width/2,canvas.height/2+18);
+
+  let pasos = 0;
+  let yaPaso = false;
+
+  function borrar(x,y){
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.arc(x,y,32,0,Math.PI*2);
+    ctx.fill();
+
+    pasos++;
+
+    if(pasos > 70 && !yaPaso){
+      yaPaso = true;
+      masCorazones();
+      setTimeout(()=>{
+        mostrar("pantalla3");
+        masCorazones();
+      },1200);
+    }
+  }
+
+  canvas.addEventListener("touchmove",function(e){
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const t = e.touches[0];
+    borrar(t.clientX-rect.left,t.clientY-rect.top);
+  },{passive:false});
+
+  canvas.addEventListener("mousemove",function(e){
+    if(e.buttons !== 1) return;
+    const rect = canvas.getBoundingClientRect();
+    borrar(e.clientX-rect.left,e.clientY-rect.top);
+  });
+}
+
+function masCorazones(){
+  const cont = document.getElementById("hearts");
+
+  for(let i=0;i<25;i++){
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = ["❤️","💗","💕","🌸"][Math.floor(Math.random()*4)];
+    h.style.left = Math.random()*100 + "%";
+    h.style.fontSize = (18 + Math.random()*18) + "px";
+    h.style.animationDuration = (3 + Math.random()*2) + "s";
+    h.style.opacity = 0.7 + Math.random()*0.3;
+
+    cont.appendChild(h);
+
+    setTimeout(()=>h.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
